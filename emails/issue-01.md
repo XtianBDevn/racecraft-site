@@ -46,6 +46,7 @@ I'm building the Apple Watch companion now. In the current designs you can:
 
 - Start today's session from your wrist
 - See miles, MPH and pace mid-run
+- Follow your route on an animated run view, a wrist-sized take on AR Race View
 - Time stations on a segmented dial with rep counts
 - Feel a tap with a short cue when you drift off your target pace
 - Sync the session back to your iPhone and Apple Health
