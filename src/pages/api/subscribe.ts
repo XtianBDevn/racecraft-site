@@ -51,6 +51,8 @@ export const POST: APIRoute = async ({ request }) => {
   const key = import.meta.env.KIT_API_KEY;
   const formId = import.meta.env.KIT_FORM_ID;
   const tagId = import.meta.env.KIT_TAG_ID;
+  // Welcome sequence: email 1 is newsletter issue 01, sent to every new sign-up (see scripts/setup-kit-welcome.mjs).
+  const sequenceId = import.meta.env.KIT_SEQUENCE_ID;
   if (!key || !formId) {
     console.error('KIT_API_KEY or KIT_FORM_ID is not set');
     return reply(request, 503, { error: "Sign-ups aren't open yet. Try again soon." });
@@ -67,6 +69,10 @@ export const POST: APIRoute = async ({ request }) => {
     // Adding to the form sends Kit's confirmation (double opt-in) email if the form uses it.
     await kit(`/forms/${formId}/subscribers`, key, { email_address: email });
     if (tagId) await kit(`/tags/${tagId}/subscribers`, key, { email_address: email });
+    if (sequenceId) {
+      // Don't fail the sign-up if only the welcome email enrollment breaks; log it and carry on.
+      await kit(`/sequences/${sequenceId}/subscribers`, key, { email_address: email }).catch((e) => console.error(e));
+    }
     return reply(request, 200, { ok: true });
   } catch (err) {
     console.error(err);
