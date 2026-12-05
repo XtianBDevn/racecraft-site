@@ -115,6 +115,27 @@ const faqs = [
   </ul>
 </section>
 
+<section id="next" class="next wrap pad">
+  <p class="kicker">On the roadmap</p>
+  <h2 class="display h2">What we're building next</h2>
+  <p class="next-lede">Concept designs, shared early so you can tell us what matters. None of this is in version 1.0 yet, and it may change.</p>
+  <div class="next-grid">
+    <figure class="next-wide">
+      <img src="/img/concepts/watch.webp" width="1600" height="742" loading="lazy" alt="Apple Watch concept: start a session, live miles, MPH and pace, a station timer with an orange and blue segmented dial, a pacing nudge, and a session summary" />
+      <figcaption><strong>Apple Watch companion.</strong> Start today's session from your wrist, see miles, MPH and pace mid-run, and feel a tap when you drift off your target.</figcaption>
+    </figure>
+    <figure>
+      <img src="/img/concepts/ar-run.webp" width="1600" height="1000" loading="lazy" alt="AR concept: a GPS route line painted on the road ahead, with distance, MPH and pace, a mini map of the loop and a motivational message" />
+      <figcaption><strong>AR run view.</strong> Your GPS route on the road ahead, with mileage, MPH and short messages from your coach as you go.</figcaption>
+    </figure>
+    <figure>
+      <img src="/img/concepts/crews.webp" width="1600" height="1091" loading="lazy" alt="Crews concept: a feed of crewmates' sessions, a weekly wall ball challenge leaderboard, and a doubles station split planner" />
+      <figcaption><strong>Crews.</strong> Train with your gym mates or doubles partner: fire-ups, weekly crew challenges and a shared doubles race plan.</figcaption>
+    </figure>
+  </div>
+  <p class="next-ask">Which one do you want first? Reply to any newsletter and tell us.</p>
+</section>
+
 <section id="join" class="wrap">
   <div class="join">
     <div class="join-copy">
@@ -196,4 +217,15 @@ const faqs = [
   details{background:#fff;border-radius:18px;padding:20px 24px;margin-bottom:12px}
   summary{font-weight:700;font-size:18px;cursor:pointer}
   details p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--grey)}
+
+.next .kicker{color:var(--orange);font-weight:700;margin:0 0 8px}
+.next-lede{max-width:62ch;color:var(--grey);font-size:1.05rem;line-height:1.55;margin:12px 0 28px}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.next-grid figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.next-grid .next-wide{grid-column:1/-1}
+.next-grid img{display:block;width:100%;height:auto}
+.next-grid figcaption{padding:16px 20px 20px;line-height:1.5;color:var(--grey)}
+.next-grid figcaption strong{color:var(--ink)}
+.next-ask{margin:24px 0 0;font-weight:700}
+@media (max-width:760px){.next-grid{grid-template-columns:1fr}}
 </style>
