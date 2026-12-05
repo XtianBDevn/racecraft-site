@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
 import MadeBy from '../components/MadeBy.astro';
+import ReviewCTA from '../components/ReviewCTA.astro';
 
 const shots = [
   ['/img/plan-reveal.webp', 'Your plan, built to race day', 'A 12-week plan with sessions, race simulations and a goal time.'],
@@ -57,6 +58,7 @@ const shots = [
   <a class="btn btn-ghost-dark" href="/">See how it works</a>
 </section>
 
+<ReviewCTA />
 <MadeBy />
 </Base>
 

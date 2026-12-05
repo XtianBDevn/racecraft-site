@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
 import MadeBy from '../components/MadeBy.astro';
+import ReviewCTA from '../components/ReviewCTA.astro';
 
 const stations = [
   ['8 × 1 km', 'The running', 'Every kilometre starts on legs that just did a station. Running is often about half of a finish time, so the plan trains it hardest.', 'var(--blue)'],
@@ -131,6 +132,7 @@ const faqs = [
   {faqs.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
 </section>
 
+<ReviewCTA />
 <MadeBy />
 </Base>
 
