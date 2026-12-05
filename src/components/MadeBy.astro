@@ -1,0 +1,33 @@
+---
+// "Made by" block: Bon Air Media + the developer's race-industry background.
+---
+<section id="made-by" class="made wrap" aria-labelledby="made-h">
+  <div class="made-card">
+    <div class="made-mark" aria-hidden="true">
+      <span>BAM!</span>
+    </div>
+    <div class="made-copy">
+      <p class="kicker">Made by a race-industry developer</p>
+      <h2 id="made-h" class="display">Built by someone who's worked the finish line.</h2>
+      <p class="lede">Racecraft is made by Christian Bryant of <a href="https://bonairmedia.online">Bon Air Media</a>, a creative and technology studio in Richmond, VA. Christian was a senior full-stack developer at <a href="https://www.raceit.com">RaceIT.com</a>, a race registration platform, building the systems behind race events from sign-up to the finish line. That time behind the scenes of race day shaped how Racecraft plans your build to the start line.</p>
+      <div class="made-links">
+        <a class="btn btn-ink" href="https://bonairmedia.online">Visit Bon Air Media</a>
+        <a class="btn btn-ghost" href="mailto:christian@bonairmedia.online">Email Christian</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .made{padding-top:8px;padding-bottom:88px}
+  .made-card{display:flex;flex-wrap:wrap;gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,48px)}
+  .made-mark{flex:0 0 140px;height:140px;border-radius:32px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+  .made-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/16px 16px}
+  .made-mark span{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;font-size:36px;color:var(--orange);margin-bottom:12px}
+  .made-copy{flex:1 1 460px;min-width:0}
+  .made-copy h2{font-size:clamp(28px,3.4vw,42px)}
+  .made-copy .lede{margin:16px 0 0}
+  .made-copy .lede a{color:var(--ink);font-weight:600}
+  .made-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn-ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+</style>

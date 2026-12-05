@@ -1,0 +1,107 @@
+---
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F0441B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Racecraft Trainer for HYROX',
+    operatingSystem: 'iOS',
+    applicationCategory: 'HealthApplication',
+    offers: [
+      { '@type': 'Offer', price: '79.99', priceCurrency: 'USD', name: 'Yearly' },
+      { '@type': 'Offer', price: '14.99', priceCurrency: 'USD', name: 'Monthly' },
+    ],
+    author: { '@type': 'Organization', name: 'Bon Air Media LLC', url: 'https://bonairmedia.online' },
+  })} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap">
+    <a href="/" class="brand" aria-label="Racecraft Trainer for HYROX home">
+      <img src="/favicon.png" alt="" width="36" height="36" />
+      <span>Racecraft<small>Trainer for HYROX</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#race">The race</a>
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ink" href="/signup">Get early access</a>
+  </header>
+  <div class="cheq wrap" aria-hidden="true"></div>
+  <main id="main"><slot /></main>
+  <div class="cheq" aria-hidden="true"></div>
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-made">Made by <a href="https://bonairmedia.online">Bon Air Media</a> in Richmond, VA.</p>
+        <p>© 2026 Bon Air Media LLC. Racecraft Trainer for HYROX is an independent training app. It isn't affiliated with, endorsed by or sponsored by HYROX. HYROX is a trademark of its owner.</p>
+      </div>
+      <nav aria-label="Site links">
+        <a href="/signup">Newsletter</a>
+        <a href="/#made-by">About the developer</a>
+        <a href="https://bonairmedia.online">Bon Air Media</a>
+        <a href="https://xtianbdevn.github.io/racecraft-legal/">Privacy</a>
+        <a href="mailto:christian@bonairmedia.online">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root{--orange:#F0441B;--ink:#0E0F12;--blue:#2D6BF0;--paper:#F4F5F7;--grey:#4A4E58;--muted:#5C606B;--line:#E1E4E8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto}
+  a{color:var(--ink)} a:hover{color:var(--orange)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:1240px;margin:0 auto;padding-left:28px;padding-right:28px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+  .display{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-1px;line-height:1.02;margin:0}
+  .lede{font-size:19px;line-height:1.55;color:var(--grey);max-width:46em}
+  .kicker{margin:0 0 14px;font-weight:700;color:var(--orange);font-size:17px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font-family:Inter,sans-serif}
+  .btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{color:#fff;background:#2a2c33}
+  .btn-orange{background:var(--orange);color:#fff}.btn-orange:hover{color:#fff;background:#d63812}
+  .site-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-top:20px;padding-bottom:20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;font-size:22px}
+  .brand img{border-radius:9px}
+  .brand span{display:flex;flex-direction:column;line-height:1}
+  .brand small{font-family:Inter,sans-serif;font-stretch:100%;font-weight:700;font-size:12px;color:var(--grey);margin-top:4px}
+  .site-head nav{display:flex;flex-wrap:wrap;gap:24px;flex:1 1 auto;font-size:15px;font-weight:600}
+  .site-head nav a{text-decoration:none}
+  .cheq{height:12px;background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/12px 12px;opacity:.9}
+  .tape{height:14px;background:repeating-linear-gradient(-45deg,var(--orange) 0 14px,var(--ink) 14px 28px)}
+  .phone{background:var(--ink);padding:9px;border-radius:44px;box-shadow:0 30px 60px rgba(14,15,18,.28)}
+  .phone img{display:block;border-radius:36px}
+  .site-foot{padding:32px 0 44px;font-size:14px;color:var(--muted)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+  .foot-grid > div{flex:1 1 480px;max-width:720px}
+  .foot-grid p{margin:0 0 8px;line-height:1.55}
+  .foot-made{font-weight:700;color:var(--ink)}
+  .foot-grid nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-content:flex-start}
+  @media (max-width:640px){.site-head nav{order:3;flex-basis:100%;gap:18px}}
+</style>

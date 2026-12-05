@@ -1,0 +1,14 @@
+{
+  "name": "racecraft-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@astrojs/vercel": "^12.0.0"
+  }
+}

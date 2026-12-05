@@ -1,0 +1,93 @@
+---
+interface Props { variant?: 'inline' | 'full'; source: string; tone?: 'light' | 'orange'; cta?: string }
+const { variant = 'inline', source, tone = 'light', cta = 'Join the waitlist' } = Astro.props;
+const id = `f-${source}`;
+---
+<form class:list={['signup', variant, tone]} method="post" action="/api/subscribe" data-signup novalidate>
+  {variant === 'full' && (
+    <div class="field">
+      <label for={`${id}-name`}>First name <span class="opt">(optional)</span></label>
+      <input id={`${id}-name`} name="first_name" type="text" autocomplete="given-name" maxlength="60" />
+    </div>
+  )}
+  <div class="field grow">
+    <label for={`${id}-email`} class:list={[{ 'sr-only': variant === 'inline' }]}>Email</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+  </div>
+  {variant === 'full' && (
+    <div class="field">
+      <label for={`${id}-division`}>Division you're racing</label>
+      <select id={`${id}-division`} name="division">
+        <option value="">Not sure yet</option>
+        <option>Women's Open</option>
+        <option>Men's Open</option>
+        <option>Women's Pro</option>
+        <option>Men's Pro</option>
+        <option>Women's Doubles</option>
+        <option>Men's Doubles</option>
+        <option>Mixed Doubles</option>
+      </select>
+    </div>
+  )}
+  <div class="hp" aria-hidden="true"><label>Leave empty<input name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <input type="hidden" name="source" value={source} />
+  <button type="submit" class="submit">{cta}</button>
+  <p class="msg" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .signup{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-top:28px}
+  .signup.full{flex-direction:column;gap:14px;max-width:none;margin-top:0}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.grow{flex:1 1 260px}
+  .full .field.grow{flex:0 0 auto}
+  label{font-weight:700;font-size:15px}
+  .opt{font-weight:500;opacity:.75}
+  input,select{height:56px;padding:0 20px;border-radius:999px;border:2px solid #D5D8DE;background:#fff;font:500 17px Inter,sans-serif;color:#0E0F12;width:100%}
+  .full input,.full select{border-radius:14px}
+  .orange input,.orange select{border-color:transparent}
+  input[aria-invalid=true]{border-color:#B42318}
+  .submit{height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;font:700 17px Inter,sans-serif;color:#fff;background:#15803D;transition:background .2s,transform .15s}
+  .submit:hover{background:#14532D}.submit:active{transform:scale(.97)}
+  .submit[disabled]{opacity:.7;cursor:progress}
+  .orange .submit{background:#0E0F12}.orange .submit:hover{background:#2a2c33}
+  .full .submit{margin-top:6px;height:58px}
+  .msg{flex-basis:100%;margin:2px 0 0;font-weight:700;min-height:1px}
+  .msg.ok{color:#137A54}.msg.err{color:#B42318}
+  .orange .msg.ok,.orange .msg.err{color:#fff}
+  .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){.submit{transition:none}}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-signup]').forEach((form) => {
+    const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+    const msg = form.querySelector<HTMLParagraphElement>('.msg')!;
+    const email = form.querySelector<HTMLInputElement>('input[name=email]')!;
+    const label = btn.textContent;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg'; msg.textContent = '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        email.setAttribute('aria-invalid', 'true'); email.focus();
+        msg.className = 'msg err'; msg.textContent = 'Enter an email address like you@example.com.';
+        return;
+      }
+      email.removeAttribute('aria-invalid');
+      btn.disabled = true; btn.textContent = 'Joining…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again in a minute.');
+        btn.textContent = "✓ You're in";
+        msg.className = 'msg ok';
+        msg.textContent = "You're on the list. Check your inbox to confirm your email.";
+        form.reset();
+      } catch (err) {
+        btn.disabled = false; btn.textContent = label;
+        msg.className = 'msg err'; msg.textContent = (err as Error).message;
+      }
+    });
+  });
+</script>

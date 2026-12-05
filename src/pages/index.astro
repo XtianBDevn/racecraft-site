@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import SignupForm from '../components/SignupForm.astro';
+import MadeBy from '../components/MadeBy.astro';
+
+const stations = [
+  ['8 × 1 km', 'The running', 'Every kilometre starts on legs that just did a station. Running is often about half of a finish time, so the plan trains it hardest.', 'var(--blue)'],
+  ['8 stations', 'The work', 'SkiErg, sled push, sled pull, burpee broad jumps, row, farmers carry, sandbag lunges, wall balls. Weights depend on your division.', 'var(--orange)'],
+  ['Roxzone', 'The transitions', 'The lane between the running track and the stations. The clock keeps running in it, so smooth transitions are free time.', 'var(--ink)'],
+];
+const steps = [
+  ['Tell us about you', 'Division, race date, 5 km time, the days you can train and the kit you have.'],
+  ['Get your plan', 'Base, build, peak and taper to your race. No sled or SkiErg? We swap in moves that train the same thing.'],
+  ['Train with a coach in your ear', 'Guided sessions with voice cues, paces, station weights and GPS for outdoor runs.'],
+  ['Race with a plan', 'Race simulations, station tests and a pacing plan with all 16 splits for your goal time.'],
+];
+const faqs = [
+  ["I've never raced. Is this for me?", 'Yes. Choose "First race" and the plan builds your running base and teaches each station before it adds race-pace work.'],
+  ['My gym has no sled or SkiErg.', 'Tell us what you have. Racecraft swaps in exercises that train the same muscles and energy systems, and uses the real station when you have it.'],
+  ['How long is a plan?', 'It counts back from your race date, from 4 to 24 weeks. No race booked yet? You get a 12-week block.'],
+  ['Does it work for Doubles?', "Yes. Doubles plans use your division's weights and account for sharing the station work with your partner."],
+  ['Is Racecraft an official HYROX app?', "No. It's an independent training app made by Bon Air Media. It isn't affiliated with, endorsed by or sponsored by HYROX."],
+];
+---
+<Base title="Racecraft Trainer for HYROX: train for the race between the stations" description="A HYROX training plan built to your race day. Guided sessions, race simulations and a pacing plan with your predicted finish time. Coming soon to iPhone.">
+
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="kicker">Coming soon to iPhone</p>
+    <h1 class="display">Train for the race between the stations.</h1>
+    <p class="lede">Eight 1 km runs. Eight stations. One clock that never stops. Racecraft Trainer for HYROX builds your plan week by week to race day, coaches every session out loud, and tells you the finish time you're on track for.</p>
+    <SignupForm source="hero" cta="Join the waitlist" />
+    <p class="fine">Early access, race-prep tips once a month and a free week of Pro at launch. No spam.</p>
+  </div>
+  <div class="hero-art">
+    <div class="phone p1"><img src="/img/plan-reveal.webp" width="700" height="1522" alt="Racecraft plan screen: a 12-week plan with 44 sessions, 3 race simulations and a goal of 1:22:00" /></div>
+    <div class="phone p2"><img src="/img/race-today.webp" width="700" height="1522" alt="Racecraft estimate screen: if you raced today, predicted finish 1:31:04, with time lost in transitions and on the sleds" /></div>
+    <div class="tape art-tape" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+<section id="race" class="band-white">
+  <div class="wrap">
+    <p class="kicker">What is HYROX?</p>
+    <h2 class="display h2">The race: 8 runs, 8 stations, in this order, every time.</h2>
+    <p class="lede">HYROX is a global indoor fitness race. Everyone is chip-timed, and you can race solo in Open or Pro, or with a partner in Doubles.</p>
+    <p class="lede">You run 1 km, then complete a station. Then you run another 1 km and the next station, eight times through. The course and the standards are the same at events around the world, so your training transfers exactly.</p>
+    <img class="course" src="/img/rc-course.webp" width="2800" height="1120" loading="lazy" alt="The course from start to finish: Run 1, SkiErg 1,000 m, Run 2, sled push 50 m, Run 3, sled pull 50 m, Run 4, burpee broad jumps 80 m, Run 5, row 1,000 m, Run 6, farmers carry 200 m, Run 7, sandbag lunges 100 m, Run 8, wall balls 100 reps, finish" />
+    <div class="cards">
+      {stations.map(([big, h, p, c]) => (
+        <div class="card grey"><p class="big" style={`color:${c}`}>{big}</p><h3>{h}</h3><p>{p}</p></div>
+      ))}
+    </div>
+    <h3 class="tbl-h">Weights by division</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Division</th><th scope="col">Sled push</th><th scope="col">Sled pull</th><th scope="col">Farmers carry</th><th scope="col">Sandbag lunges</th><th scope="col">Wall ball</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Women's Open</th><td>102 kg</td><td>78 kg</td><td>2 × 16 kg</td><td>10 kg</td><td>4 kg</td></tr>
+          <tr><th scope="row">Men's Open and Women's Pro</th><td>152 kg</td><td>103 kg</td><td>2 × 24 kg</td><td>20 kg</td><td>6 kg</td></tr>
+          <tr><th scope="row">Men's Pro</th><td>202 kg</td><td>153 kg</td><td>2 × 32 kg</td><td>30 kg</td><td>9 kg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Sled weights include the sled. Doubles use Open weights; Mixed Doubles uses Women's Open. Standards are set each season, so check your event's rulebook.</p>
+  </div>
+</section>
+
+<section id="how" class="wrap pad">
+  <h2 class="display h2">From sign-up to start line</h2>
+  <div class="cards">
+    {steps.map(([h, p], i) => (
+      <div class="card"><p class="big" style="color:var(--orange)">{i + 1}</p><h3>{h}</h3><p>{p}</p></div>
+    ))}
+  </div>
+</section>
+
+<section class="rubber">
+  <div class="wrap split">
+    <div class="split-art"><img src="/img/rc-pacing.webp" width="780" height="1688" loading="lazy" alt="Racecraft pacing plan for a goal time, listing each run and station with its target split and race clock" /></div>
+    <div class="split-copy">
+      <h2 class="display h2">Know your splits before the gun.</h2>
+      <p>Pick a goal time and Racecraft lays out every run and station, built from your own strengths: where you can push, where to hold back, and the race clock at every stage.</p>
+      <p>Your predicted finish starts from your 5 km time and gets sharper with every station test and race simulation you log.</p>
+      <a class="btn btn-orange" href="/signup">Get early access</a>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap pad">
+  <h2 class="display h2">One plan. Everything in it.</h2>
+  <p class="lede">Start the yearly plan with a free week. Cancel any time before it ends and pay nothing.</p>
+  <div class="cards two">
+    <div class="card price hot">
+      <div class="row"><h3>Yearly</h3><span class="pill">Save 56%</span></div>
+      <p class="amt"><b>$79.99</b> a year</p>
+      <p>About $1.54 a week, after a 7-day free trial</p>
+    </div>
+    <div class="card price">
+      <h3>Monthly</h3>
+      <p class="amt"><b>$14.99</b> a month</p>
+      <p>Cancel any time</p>
+    </div>
+  </div>
+  <ul class="ticks">
+    <li>A full plan to race day, adjusted any time</li>
+    <li>Guided sessions with voice cues and GPS</li>
+    <li>Half and full race simulations</li>
+    <li>Pacing plan and predicted finish</li>
+    <li>Station tests and technique cues</li>
+    <li>Apple Health sync and CSV export</li>
+  </ul>
+</section>
+
+<section id="join" class="wrap">
+  <div class="join">
+    <div class="join-copy">
+      <h2 class="display">Get the race-prep newsletter.</h2>
+      <p>One email a month: a session to try, a station breakdown and how to pace your next race. Plus early access and a free week of Pro when Racecraft launches.</p>
+    </div>
+    <div class="join-form">
+      <SignupForm variant="full" tone="orange" source="home-join" cta="Subscribe" />
+      <p class="fine light">Unsubscribe any time. We never share your email.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq wrap pad">
+  <h2 class="display h2">Questions</h2>
+  {faqs.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+</section>
+
+<MadeBy />
+</Base>
+
+<style>
+  .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:40px;padding-bottom:72px}
+  .hero-copy{flex:1 1 480px;min-width:0}
+  .hero h1{font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-1.5px}
+  .hero .lede{font-size:20px;margin:24px 0 0;max-width:34em}
+  .fine{margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .fine.light{color:#FFE3DA}
+  .hero-art{flex:1 1 420px;min-width:0;position:relative;border-radius:32px;overflow:hidden;padding:40px 20px 70px;display:flex;justify-content:center;align-items:flex-start;
+    background-color:#25272C;background-image:repeating-linear-gradient(45deg,transparent 0 13px,rgba(255,255,255,.07) 13px 17px),repeating-linear-gradient(-45deg,transparent 0 13px,rgba(255,255,255,.045) 13px 17px)}
+  .hero-art .phone{width:46%;max-width:270px}
+  .p1{transform:rotate(-4deg);margin-right:-6%;z-index:2;position:relative}
+  .p2{transform:rotate(5deg);margin-top:60px}
+  .art-tape{position:absolute;left:0;right:0;bottom:0}
+  .band-white{background:#fff;padding:clamp(56px,8vw,88px) 0}
+  .h2{font-size:clamp(32px,4vw,52px);max-width:16em}
+  .band-white .lede{margin:18px 0 0}
+  .course{display:block;width:100%;margin-top:40px;border-radius:24px;border:1px solid var(--line)}
+  .cards{margin-top:36px;display:flex;flex-wrap:wrap;gap:20px}
+  .card{flex:1 1 230px;min-width:0;background:#fff;border-radius:20px;padding:26px}
+  .card.grey{background:var(--paper)}
+  .card h3{margin:10px 0 0;font-size:19px}
+  .card p{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--grey)}
+  .card .big{margin:0;font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(26px,3vw,34px)}
+  .tbl-h{margin:52px 0 16px;font-size:22px}
+  .tbl{overflow-x:auto;border-radius:20px;border:1px solid var(--line)}
+  table{width:100%;min-width:720px;border-collapse:collapse;font-size:16px;text-align:left}
+  thead tr{background:var(--ink);color:#fff}
+  th,td{padding:14px 18px}
+  tbody tr{border-top:1px solid var(--line)}
+  tbody tr:nth-child(2){background:#FAFBFC}
+  .pad{padding-top:88px;padding-bottom:88px}
+  .rubber{color:#fff;padding:88px 0;background-color:var(--ink);background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.5px),radial-gradient(rgba(45,107,240,.22) 1px,transparent 1.5px),radial-gradient(rgba(240,68,27,.18) 1px,transparent 1.5px);background-size:9px 9px,23px 23px,31px 31px;background-position:0 0,7px 11px,15px 4px}
+  .split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+  .split-art{flex:1 1 300px;display:flex;justify-content:center}
+  .split-art img{max-width:320px;width:100%}
+  .split-copy{flex:1 1 460px;min-width:0}
+  .split-copy p{font-size:19px;line-height:1.55;color:#C9CCD3;margin:18px 0 0}
+  .split-copy .btn{margin-top:28px;padding:16px 26px;font-size:17px}
+  .cards.two .card{flex-basis:320px;border:1px solid var(--line)}
+  .price.hot{border:3px solid var(--orange)}
+  .row{display:flex;align-items:center;gap:10px}.row h3{margin:0}
+  .price h3{font-size:22px;margin-top:0}
+  .pill{background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+  .amt{margin-top:14px!important;color:var(--muted)!important;font-size:17px!important}
+  .amt b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;font-size:48px;color:var(--ink)}
+  .ticks{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:17px}
+  .ticks li{flex:1 1 300px}.ticks li::before{content:"✓";color:var(--orange);font-weight:900;margin-right:10px}
+  .join{background:var(--orange);color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px) clamp(22px,4vw,48px);display:flex;flex-wrap:wrap;gap:36px;align-items:center}
+  .join-copy{flex:1 1 420px;min-width:0}
+  .join-copy h2{font-size:clamp(30px,3.6vw,46px)}
+  .join-copy p{margin:16px 0 0;font-size:18px;line-height:1.55;color:#FFE3DA}
+  .join-form{flex:1 1 400px;min-width:0}
+  .faq{max-width:900px}
+  .faq h2{margin-bottom:24px}
+  details{background:#fff;border-radius:18px;padding:20px 24px;margin-bottom:12px}
+  summary{font-weight:700;font-size:18px;cursor:pointer}
+  details p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--grey)}
+</style>
